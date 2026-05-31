@@ -1,5 +1,5 @@
 import { describe, it, expect, afterEach } from "vitest";
-import { rmSync, existsSync } from "node:fs";
+import { rmSync, existsSync, writeFileSync } from "node:fs";
 import { loadFixtures, saveFixtures, type Fixtures } from "../src/fixtureStore.js";
 
 const TMP = "./test-fixtures.tmp.json";
@@ -17,5 +17,9 @@ describe("fixtureStore", () => {
   it("ignores fixtures from a different network", () => {
     saveFixtures(TMP, { collection: "0xC", parentIp: "0xP", licenseTermsId: "7", network: "mainnet" });
     expect(loadFixtures(TMP, "aeneid")).toBeNull();
+  });
+  it("returns null for malformed JSON", () => {
+    writeFileSync(TMP, "{ not json }");
+    expect(loadFixtures(TMP)).toBeNull();
   });
 });

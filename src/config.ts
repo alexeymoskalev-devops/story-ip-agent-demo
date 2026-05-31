@@ -22,6 +22,9 @@ export interface AppConfig {
 
 export function loadConfig(env: Record<string, string | undefined>): AppConfig {
   const p = schema.parse(env);
+  if (p.STORY_NETWORK === "mainnet") {
+    throw new Error("mainnet is not supported in this demo — set STORY_NETWORK=aeneid (ADDRESSES are aeneid-only)");
+  }
   return {
     network: p.STORY_NETWORK,
     rpcUrl: p.STORY_RPC_URL ?? NET[p.STORY_NETWORK],

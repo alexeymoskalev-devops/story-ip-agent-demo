@@ -10,6 +10,13 @@ describe("loadConfig", () => {
     expect(cfg.network).toBe("aeneid");
     expect(cfg.rpcUrl).toBe("https://aeneid.storyrpc.io");
   });
+  it("rejects mainnet (aeneid-only demo)", () => {
+    expect(() => loadConfig({ WALLET_PRIVATE_KEY: "0x" + "1".repeat(64), STORY_NETWORK: "mainnet" })).toThrow(/aeneid/i);
+  });
+  it("respects a custom STORY_RPC_URL", () => {
+    const cfg = loadConfig({ WALLET_PRIVATE_KEY: "0x" + "1".repeat(64), STORY_RPC_URL: "https://custom.example.com" });
+    expect(cfg.rpcUrl).toBe("https://custom.example.com");
+  });
 });
 describe("ADDRESSES", () => {
   it("exposes aeneid WIP and LAP", () => {
@@ -21,5 +28,8 @@ describe("redactKey", () => {
   it("redacts case-insensitively", () => {
     const k = "0x" + "A".repeat(64);
     expect(redactKey(`x ${k.toLowerCase()} y`, k)).not.toContain(k.toLowerCase());
+  });
+  it("returns text unchanged when no key", () => {
+    expect(redactKey("nothing to redact", undefined)).toBe("nothing to redact");
   });
 });

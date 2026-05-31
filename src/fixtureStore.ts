@@ -9,7 +9,13 @@ export interface Fixtures {
 
 export function loadFixtures(path: string, expectedNetwork?: "aeneid" | "mainnet"): Fixtures | null {
   if (!existsSync(path)) return null;
-  const f = JSON.parse(readFileSync(path, "utf8")) as Fixtures;
+  let f: Fixtures;
+  try {
+    f = JSON.parse(readFileSync(path, "utf8")) as Fixtures;
+  } catch {
+    console.warn(`fixtures at ${path} is malformed — treating as absent`);
+    return null;
+  }
   if (expectedNetwork && f.network !== expectedNetwork) return null;
   return f;
 }
