@@ -14,8 +14,8 @@
   "dependencies": {
     "@elizaos/cli": "1.7.2",
     "@elizaos/core": "1.7.2",
-    "@elizaos/plugin-mcp": "1.8.2",
     "@elizaos/plugin-anthropic": "1.5.12",
+    "@elizaos/plugin-mcp": "^1.7.1",
     "@story-protocol/core-sdk": "1.4.4",
     "dotenv": "^16.4.0",
     "viem": "^2.21.0",
