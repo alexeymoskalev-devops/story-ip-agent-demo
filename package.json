@@ -1,0 +1,29 @@
+{
+  "name": "story-ip-agent-demo",
+  "version": "0.0.1",
+  "description": "Autonomous ElizaOS agent that licenses derivative IP on Story via the story-ip-graph-mcp server.",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "seed": "tsx bin/seed.ts",
+    "build:character": "tsx bin/build-character.ts",
+    "start:agent": "elizaos start --character ip-licensor.character.json"
+  },
+  "dependencies": {
+    "@elizaos/cli": "1.7.2",
+    "@elizaos/core": "1.7.2",
+    "@elizaos/plugin-mcp": "1.8.2",
+    "@elizaos/plugin-anthropic": "^1.0.0",
+    "@story-protocol/core-sdk": "1.4.4",
+    "viem": "^2.21.0",
+    "zod": "^3.23.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.6.0",
+    "vitest": "^2.1.0"
+  }
+}
