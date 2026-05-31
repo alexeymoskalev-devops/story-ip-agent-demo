@@ -1,3 +1,4 @@
+import "dotenv/config";
 import { loadConfig, redactKey } from "../src/config.js";
 import { makeStoryClient } from "../src/story.js";
 import { provisionFixtures } from "../src/fixture.js";

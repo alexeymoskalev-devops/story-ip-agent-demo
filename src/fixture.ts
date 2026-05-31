@@ -10,6 +10,9 @@ export async function provisionFixtures(
   story: StoryClient,
   network: "aeneid" | "mainnet",
 ): Promise<Fixtures> {
+  // NOTE (v1): no partial-progress persistence. If createNFTCollection succeeds
+  // but the parent registration reverts, a rerun creates a NEW collection
+  // (harmless on testnet). Acceptable for the demo.
   const collection = await story.nftClient.createNFTCollection({
     name: "Story IP Agent Demo",
     symbol: "SIAD",

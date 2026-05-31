@@ -20,19 +20,21 @@ describe.skipIf(!RUN || !KEY)("autonomous derivative path (aeneid)", () => {
     });
     const client = new Client({ name: "det-test", version: "0.0.1" });
     await client.connect(transport);
+    try {
+      const reg: any = await client.callTool({
+        name: "register_ip_and_make_derivative",
+        arguments: { spgNftContract: fixtures.collection, parentIpIds: [fixtures.parentIp], licenseTermsIds: [fixtures.licenseTermsId] },
+      });
+      expect(reg.isError ?? false).toBe(false);
+      const out = JSON.parse(reg.content[0].text);
+      expect(out.ipId).toMatch(/^0x[a-fA-F0-9]{40}$/);
+      expect(out.txHash).toMatch(/^0x[a-fA-F0-9]{64}$/);
 
-    const reg: any = await client.callTool({
-      name: "register_ip_and_make_derivative",
-      arguments: { spgNftContract: fixtures.collection, parentIpIds: [fixtures.parentIp], licenseTermsIds: [fixtures.licenseTermsId] },
-    });
-    expect(reg.isError ?? false).toBe(false);
-    const out = JSON.parse(reg.content[0].text);
-    expect(out.ipId).toMatch(/^0x[a-fA-F0-9]{40}$/);
-
-    const parentsRes: any = await client.callTool({ name: "get_parent_ips", arguments: { childIpId: out.ipId } });
-    const parents = JSON.parse(parentsRes.content[0].text).parents.map((p: string) => p.toLowerCase());
-    expect(parents).toContain(fixtures.parentIp.toLowerCase());
-
-    await client.close();
+      const parentsRes: any = await client.callTool({ name: "get_parent_ips", arguments: { childIpId: out.ipId } });
+      const parents = JSON.parse(parentsRes.content[0].text).parents.map((p: string) => p.toLowerCase());
+      expect(parents).toContain(fixtures.parentIp.toLowerCase());
+    } finally {
+      await client.close();
+    }
   }, 120000);
 });

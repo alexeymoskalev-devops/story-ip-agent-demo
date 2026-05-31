@@ -57,13 +57,13 @@ Run these in order from the repo root:
    ```bash
    npm run seed
    ```
-   Idempotent; provisions the parent IP + SPG collection + commercial-remix terms and writes `fixtures.json`.
+   Idempotent; provisions the parent IP + SPG collection + commercial-remix terms and writes `fixtures.json`. Your `.env` is auto-loaded by this script (via dotenv), so just `npm run seed` works after filling `.env` — no manual `export` needed.
 
 4. **Render the character.**
    ```bash
    npm run build:character
    ```
-   Renders `ip-licensor.character.json` (gitignored) — the ElizaOS character file with the fixture IDs and MCP server path baked in, plus the testnet key injected for the server.
+   Renders `ip-licensor.character.json` (gitignored) — the ElizaOS character file with the fixture IDs and MCP server path baked in, plus the testnet key injected for the server. Like `seed`, this script auto-loads `.env` (via dotenv), so no manual `export` is needed.
 
 5. **Start the agent.**
    ```bash
@@ -76,7 +76,7 @@ Run these in order from the repo root:
 A gated integration test proves the **fixture → server → derivative** path on-chain without involving the agent or an LLM. It is skipped by default and only runs when explicitly enabled:
 
 ```bash
-RUN_AENEID_IT=1 WALLET_PRIVATE_KEY=0x<key> npx vitest run test/integration/derivative.aeneid.test.ts
+RUN_AENEID_IT=1 STORY_NETWORK=aeneid WALLET_PRIVATE_KEY=0x<key> npx vitest run test/integration/derivative.aeneid.test.ts
 ```
 
 It connects directly to the MCP server over stdio, calls `register_ip_and_make_derivative` against the fixture parent, and asserts that `get_parent_ips` reports the fixture parent in the new derivative's lineage. Requires `npm run seed` to have been run first.
