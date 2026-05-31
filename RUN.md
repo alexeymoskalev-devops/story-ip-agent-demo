@@ -33,6 +33,8 @@ The autonomous run surfaced (and we fixed) three real issues:
 
 Result: the agent autonomously selected `register_ip_and_make_derivative` and **registered derivatives on-chain** via the MCP server (the demo parent's on-chain `derivativeCount` rose 3 → 6 across runs).
 
-**Remaining for a clean end-to-end report:** ElizaOS embeds tool results into memory and needs a `TEXT_EMBEDDING` provider, which `plugin-anthropic` does not supply (Anthropic has no embeddings API). Add a local embedding plugin (e.g. `@elizaos/plugin-local-ai`) or an OpenAI-keyed `@elizaos/plugin-openai` so the agent can store the result and report the txHash + lineage. Without it, the on-chain action still succeeds but the agent reports a "text embedding handler" error instead of the confirmation.
+**TEXT_EMBEDDING (resolved):** ElizaOS embeds tool results into memory and needs a `TEXT_EMBEDDING` provider (Anthropic has none). Added `@elizaos/plugin-local-ai` (in the character plugins) — it registers a local `bge-small-en-v1.5` embedding model (downloaded on first use to `~/.eliza/models`, no API key). With it, the agent completes cleanly.
+
+**Verified clean run (2026-05-31, aeneid):** from the NL goal, the agent autonomously called `register_ip_and_make_derivative` (new IP `0xbA36FFCe…587b`, tx `0x6a4a6549…0072`, receipt status 0x1, block 18977920), then `get_parent_ips`/`get_ancestors`, and reported the new IP id + txHash + parent `0x9A90F1C5…1f65` + license terms 1894.
 
 Drive the agent headlessly via the Sessions API: `POST /api/messaging/sessions {agentId,userId}` → `POST /api/messaging/sessions/{id}/messages {content}` → poll `GET .../messages`. Or open the web UI at http://localhost:3000.
