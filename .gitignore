@@ -5,3 +5,4 @@ dist
 fixtures.json
 ip-licensor.character.json
 .eliza
+bun.lock
