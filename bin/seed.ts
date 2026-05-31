@@ -21,6 +21,7 @@ async function main() {
 
 main().catch((err) => {
   let pk: string | undefined;
+  // cfg is local to main(); re-load here only to redact the key, tolerating a bad env.
   try { pk = loadConfig(process.env).privateKey; } catch { pk = undefined; }
   console.error("seed failed:", redactKey(err instanceof Error ? err.message : String(err), pk));
   process.exit(1);

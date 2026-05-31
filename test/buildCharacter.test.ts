@@ -18,4 +18,10 @@ describe("renderCharacter", () => {
     expect(out.system).toContain("licenseTermsId=7");
     expect(out.settings.mcp.servers["story-ip-graph"].args).toEqual(["/abs/server.js"]);
   });
+
+  it("escapes backslashes/quotes in substituted values (JSON-safe)", () => {
+    const tmpl = { p: "path={{serverPath}}" };
+    const out = renderCharacter(tmpl, { collection: "0xC", parentIp: "0xP", licenseTermsId: "7", network: "aeneid" }, "C:\\Users\\a\\server.js");
+    expect(out.p).toBe("path=C:\\Users\\a\\server.js");
+  });
 });
