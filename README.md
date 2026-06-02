@@ -112,6 +112,18 @@ The agent then narrated the lineage back: *"Derivative IP Successfully Registere
 
 Built on top of [`story-ip-graph-mcp`](https://github.com/alexeymoskalev-devops/story-ip-graph-mcp), which provides the on-chain derivative + lineage MCP tools this agent drives.
 
+## Part of a 4-repo Story Protocol contribution
+
+Built for the Story "AI × IP" direction, in two independent tracks:
+
+**Track A — agents**
+- [story-ip-graph-mcp](https://github.com/alexeymoskalev-devops/story-ip-graph-mcp) — MCP server: derivative/remix registration + IP-graph lineage reads
+- **story-ip-agent-demo** — autonomous ElizaOS agent that drives the MCP server — *this repo*
+
+**Track B — data**
+- [story-subgraph](https://github.com/alexeymoskalev-devops/story-subgraph) — open-source The Graph subgraph indexing live Story Protocol
+- [story-ip-explorer](https://github.com/alexeymoskalev-devops/story-ip-explorer) — Next.js dashboard + lineage explorer over the subgraph
+
 ## License
 
 MIT.
