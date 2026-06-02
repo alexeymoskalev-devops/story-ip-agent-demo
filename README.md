@@ -1,6 +1,6 @@
 # story-ip-agent-demo
 
-An autonomous [ElizaOS](https://github.com/elizaOS/eliza) agent that licenses **derivative IP** on the Story Protocol **aeneid** testnet. The agent calls the [`story-ip-graph-mcp`](../story-ip-graph-mcp) server (via [`@elizaos/plugin-mcp`](https://www.npmjs.com/package/@elizaos/plugin-mcp)) to register a remix of a demo IP, then reads back and narrates the on-chain lineage.
+An autonomous [ElizaOS](https://github.com/elizaOS/eliza) agent that licenses **derivative IP** on the Story Protocol **aeneid** testnet. The agent calls the [`story-ip-graph-mcp`](https://github.com/alexeymoskalev-devops/story-ip-graph-mcp) server (via [`@elizaos/plugin-mcp`](https://www.npmjs.com/package/@elizaos/plugin-mcp)) to register a remix of a demo IP, then reads back and narrates the on-chain lineage.
 
 This repo is the visible demo on top of that server — "Module 1, layer 2": the MCP server is the reusable on-chain toolbox, and this agent is the user-facing application that drives it autonomously from a natural-language goal.
 
@@ -89,15 +89,28 @@ The rest of the suite (config, fixture store, character builder) is pure unit te
 - The key lives only in your `.env` and in the gitignored `ip-licensor.character.json` — neither is committed (see `.gitignore`).
 - The `story-ip-graph-mcp` server redacts the private key from any error output, and this repo's `redactKey` helper does the same for local logging.
 
-## Demo transcript
+## Demo transcript (verified on aeneid)
 
-<!-- TODO: add a recorded agent run (the natural-language goal, the agent's tool calls, and its narrated lineage summary) plus an aeneid explorer transaction link for the derivative registration, after the live agent run. -->
+A live autonomous run. **Goal given to the agent:** *"Create a remix derivative of our demo IP and show me its lineage."* With no further instruction, the agent selected the `register_ip_and_make_derivative` tool, chose the parameters itself, wrote the derivative on-chain, and read the lineage back.
 
-_Placeholder — a recorded run and an aeneid explorer tx link will be added here after the live agent run._
+The agent's own logged reasoning:
+
+> *"The user wants to create a derivative/remix of the demo IP. …use `register_ip_and_make_derivative` with spgNftContract=0xacaD37bF…, parentIpIds=[0x9A90F1C5…1f65], and licenseTermsIds=[1894]. This tool mints an NFT, registers it as an IP, and links it as a derivative in one transaction."*
+
+Result, confirmed on-chain:
+
+| | |
+| --- | --- |
+| New (child) IP | `0x5efBB7999B859eDF0Ff95483E7176c3F8699D7d0` |
+| Transaction | [`0x46a0fdd1…435c`](https://aeneid.storyscan.xyz/tx/0x46a0fdd1ef6bebc1a5eaadae97111408b4b3ebda96d89a26217c32205006435c) — status `0x1`, block `19020034` |
+| Parent IP | `0x9A90F1C5d4875181747C3585f01b5c065bea1f65` |
+| License terms | `1894` (commercial-remix PIL) |
+
+The agent then narrated the lineage back: *"Derivative IP Successfully Registered! … Direct parent: 0x9A90F1C5…1f65 ✓ … linked under license terms ID 1894 (commercial remix)."* The deterministic test below exercises the same on-chain path without an LLM.
 
 ## Powered by
 
-Built on top of [`story-ip-graph-mcp`](../story-ip-graph-mcp), which provides the on-chain derivative + lineage MCP tools this agent drives.
+Built on top of [`story-ip-graph-mcp`](https://github.com/alexeymoskalev-devops/story-ip-graph-mcp), which provides the on-chain derivative + lineage MCP tools this agent drives.
 
 ## License
 
